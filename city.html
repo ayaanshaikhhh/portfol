@@ -1,0 +1,2460 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Ayaan Shaikh — Full Stack Developer · DevOps</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #090612;
+        --v: #8b5cf6;
+        --o: #a855f7;
+        --l: #c4b5fd;
+        --tx: #f8f7fc;
+        --mu: #aaa3b8;
+        --b: rgba(196, 181, 253, 0.22);
+        color-scheme: dark;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      html {
+        background: var(--bg);
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        font:
+          400 16px/1.6 "Plus Jakarta Sans",
+          system-ui,
+          sans-serif;
+        color: var(--tx);
+        overflow-x: hidden;
+      }
+      #gl {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+      }
+      .nogl {
+        background: #0e0a22;
+      }
+      main {
+        position: relative;
+        z-index: 2;
+        pointer-events: none;
+      }
+      section {
+        position: relative;
+      }
+      section + section {
+        margin-top: -100vh;
+      }
+      .pin {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100svh;
+        overflow: hidden;
+        pointer-events: none;
+        opacity: var(--po, 1);
+        perspective: 1000px;
+      }
+      .pin button,
+      .pin a,
+      .pin .pn,
+      .pin footer {
+        pointer-events: auto;
+      }
+      .hero,
+      .tl,
+      .stack,
+      footer {
+        translate: calc(var(--sx, 0px) + var(--tx, 0) * -26px)
+          calc(var(--sy, 0px) + var(--ty, 0) * -12px);
+      }
+      .stack {
+        rotate: 0 1 0 calc(var(--tx, 0) * 7deg);
+      }
+      .fx {
+        translate: calc(var(--sx, 0px) + var(--tx, 0) * -12px)
+          calc(var(--sy, 0px) + var(--ty, 0) * -6px);
+        rotate: var(--sr, 0deg);
+      }
+      .gl2 {
+        background: rgba(26, 16, 58, 0.88);
+        border: 1px solid var(--b);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        box-shadow:
+          0 20px 60px rgba(60, 30, 140, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.02;
+      }
+      h1 {
+        font-size: clamp(46px, 8vw, 112px);
+        color: #fff;
+        margin: 18px 0 8px;
+      }
+      h2 {
+        font-size: clamp(34px, 5vw, 68px);
+        margin-top: 12px;
+      }
+      h3 {
+        font-size: clamp(21px, 2.2vw, 29px);
+        margin: 6px 0 10px;
+      }
+      .eb,
+      small {
+        font:
+          500 11px "JetBrains Mono",
+          monospace;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--l);
+      }
+      .eb {
+        display: inline-block;
+        padding: 6px 16px;
+        border: 1px solid var(--b);
+        border-radius: 999px;
+        background: rgba(12, 8, 26, 0.5);
+      }
+      .role {
+        font:
+          500 clamp(14px, 1.5vw, 19px) "JetBrains Mono",
+          monospace;
+        letter-spacing: 0.06em;
+        color: #d2b6ff;
+      }
+      p {
+        margin: 12px 0;
+        color: var(--mu);
+      }
+      .cap {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 22px;
+        border: 1px solid var(--b);
+        border-radius: 999px;
+        background: rgba(30, 18, 66, 0.55);
+        color: var(--tx);
+        font:
+          500 12px "JetBrains Mono",
+          monospace;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.25s;
+      }
+      .cap:hover {
+        border-color: var(--l);
+        transform: translateY(-2px);
+      }
+      .cap.p {
+        background: var(--v);
+        border-color: transparent;
+        color: #fff;
+      }
+      .cap.ph::after {
+        content: "placeholder";
+        font-size: 9px;
+        color: var(--l);
+        border: 1px solid var(--b);
+        border-radius: 99px;
+        padding: 1px 7px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+        align-items: center;
+      }
+      .ch2 {
+        display: inline-block;
+        font:
+          400 11.5px "JetBrains Mono",
+          monospace;
+        padding: 5px 12px;
+        border: 1px solid var(--b);
+        border-radius: 999px;
+        color: var(--l);
+        margin: 0 6px 7px 0;
+        background: rgba(139, 92, 246, 0.1);
+      }
+      .hero {
+        position: absolute;
+        left: max(6vw, 84px);
+        bottom: 11vh;
+        width: min(780px, 88vw);
+      }
+      .hero p {
+        max-width: 580px;
+        font-size: clamp(14px, 1.25vw, 17px);
+      }
+      .tl {
+        position: absolute;
+        left: max(6vw, 84px);
+        top: 12vh;
+        width: min(560px, 70vw);
+      }
+      .stack {
+        position: absolute;
+        left: max(6vw, 84px);
+        bottom: 7vh;
+        width: min(620px, 90vw);
+        display: grid;
+      }
+      .stack > .pn {
+        grid-area: 1/1;
+      }
+      .pn {
+        position: relative;
+        padding: 0;
+        border-radius: 30px;
+        align-self: end;
+        overflow: hidden;
+      }
+      .pn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: none;
+      }
+      .pn p {
+        font-size: 14px;
+        margin: 10px 0;
+      }
+      .cd {
+        position: relative;
+        padding: 22px 26px 20px;
+      }
+      .cd-h {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      .cd-h h3 {
+        margin: 3px 0 0;
+      }
+      .num {
+        flex: none;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font:
+          600 14px "JetBrains Mono",
+          monospace;
+        color: #fff;
+        background: var(--v);
+        box-shadow: 0 8px 24px rgba(139, 92, 246, 0.5);
+      }
+      .cnt {
+        margin-left: auto;
+        white-space: nowrap;
+        font:
+          500 11px "JetBrains Mono",
+          monospace;
+        padding: 5px 12px;
+        border: 1px solid var(--b);
+        border-radius: 999px;
+        color: var(--l);
+        background: rgba(139, 92, 246, 0.14);
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font:
+          500 12px/1.2 "JetBrains Mono",
+          monospace;
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--b);
+        background: rgba(139, 92, 246, 0.16);
+        color: #eadfff;
+      }
+      .tag::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #c4b5fd;
+        flex: none;
+      }
+      .pj .sub {
+        margin: -4px 0 0;
+        font:
+          500 13px "JetBrains Mono",
+          monospace;
+        color: #d2b6ff;
+      }
+      .hl {
+        list-style: none;
+        padding: 0;
+        margin: 12px 0 14px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .hl li {
+        padding: 9px 13px;
+        border-radius: 20px;
+        border: 1px solid var(--b);
+        background: rgba(12, 8, 26, 0.5);
+      }
+      .hl small {
+        display: block;
+        margin-bottom: 3px;
+        font-size: 10px;
+      }
+      .hl span {
+        display: block;
+        font:
+          500 12.5px/1.35 "Plus Jakarta Sans",
+          sans-serif;
+        color: var(--tx);
+      }
+      .hrow {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+      }
+      .hrow h2 {
+        margin: 10px 0 0;
+      }
+      .hrow .pager {
+        margin: 10px 0 0;
+      }
+      .tl.compact {
+        top: 7vh;
+      }
+      .tl.compact h2 {
+        font-size: clamp(30px, 4vw, 54px);
+      }
+      .pn {
+        scrollbar-width: none;
+      }
+      .pn::-webkit-scrollbar {
+        display: none;
+      }
+      .pager {
+        display: flex;
+        gap: 8px;
+        margin-top: 16px;
+        flex-wrap: wrap;
+      }
+      .dot {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid var(--b);
+        background: rgba(30, 18, 66, 0.55);
+        color: var(--tx);
+        font:
+          500 11px "JetBrains Mono",
+          monospace;
+        cursor: pointer;
+        transition: 0.25s;
+      }
+      .dot.on,
+      .dot:hover {
+        background: var(--v);
+        border-color: transparent;
+      }
+      .tln {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .tln > div {
+        position: relative;
+        padding-left: 24px;
+      }
+      .tln > div::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 7px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--v);
+      }
+      .tln > div::after {
+        content: "";
+        position: absolute;
+        left: 4px;
+        top: 20px;
+        bottom: -22px;
+        width: 2px;
+        background: rgba(139, 92, 246, 0.5);
+      }
+      .tln > div:last-child::after {
+        display: none;
+      }
+      .tln b {
+        font:
+          600 15px "Bricolage Grotesque",
+          sans-serif;
+        display: block;
+      }
+      .tln .mu {
+        color: var(--mu);
+        font-size: 13.5px;
+      }
+      footer {
+        position: absolute;
+        left: max(6vw, 84px);
+        bottom: 24px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        font:
+          400 11px "JetBrains Mono",
+          monospace;
+        color: var(--mu);
+      }
+      #nav {
+        position: fixed;
+        z-index: 20;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .nb {
+        position: relative;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1px solid var(--b);
+        background: rgba(12, 8, 26, 0.6);
+        backdrop-filter: blur(10px);
+        color: var(--mu);
+        font:
+          500 12px "JetBrains Mono",
+          monospace;
+        cursor: pointer;
+        transition: 0.25s;
+      }
+      .nb span {
+        position: absolute;
+        left: 52px;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 5px 14px;
+        border-radius: 999px;
+        background: rgba(12, 8, 26, 0.85);
+        border: 1px solid var(--b);
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.2s;
+        font:
+          500 11px "JetBrains Mono",
+          monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--tx);
+      }
+      .nb:hover span {
+        opacity: 1;
+      }
+      .nb.on {
+        color: #fff;
+        border-color: #c4a8ff;
+        background: rgba(139, 92, 246, 0.45);
+        box-shadow: 0 0 18px rgba(167, 139, 250, 0.45);
+      }
+      #prog {
+        position: fixed;
+        z-index: 20;
+        top: 18px;
+        right: 18px;
+        width: 54px;
+        height: 54px;
+        cursor: pointer;
+      }
+      #prog svg {
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+      }
+      #prog circle {
+        fill: none;
+        stroke-width: 2;
+      }
+      #prog .bg {
+        stroke: rgba(170, 163, 184, 0.25);
+      }
+      #pr {
+        stroke: #c4b5fd;
+        stroke-linecap: round;
+        stroke-dasharray: 138.2;
+        stroke-dashoffset: 138.2;
+      }
+      #ctl {
+        position: fixed;
+        z-index: 20;
+        right: 18px;
+        bottom: 18px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .cb {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 5px 14px 5px 5px;
+        border-radius: 999px;
+        border: 1px solid var(--b);
+        background: rgba(12, 8, 26, 0.65);
+        backdrop-filter: blur(10px);
+        font:
+          400 11px "JetBrains Mono",
+          monospace;
+        color: var(--mu);
+      }
+      .cb button {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--v);
+        color: #fff;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      .cb input {
+        width: 70px;
+        accent-color: #a78bfa;
+      }
+      #shk input {
+        width: 0;
+        opacity: 0;
+        transition: 0.3s;
+      }
+      #shk:hover input,
+      #shk:focus-within input {
+        width: 60px;
+        opacity: 1;
+      }
+      #enter {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 22px;
+        background: rgba(9, 6, 18, 0.94);
+        backdrop-filter: blur(6px);
+        text-align: center;
+      }
+      #go {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        border: 1px solid #c4a8ff;
+        background: rgba(70, 42, 150, 0.55);
+        color: var(--tx);
+        font:
+          600 14px "JetBrains Mono",
+          monospace;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        cursor: pointer;
+        box-shadow:
+          0 0 0 14px rgba(139, 92, 246, 0.07),
+          0 0 0 32px rgba(168, 85, 247, 0.05),
+          0 0 60px rgba(139, 92, 246, 0.4);
+        animation: pu 3s ease-in-out infinite;
+      }
+      @keyframes pu {
+        50% {
+          transform: scale(1.05);
+        }
+      }
+      #go span {
+        display: block;
+        font:
+          400 10px "JetBrains Mono",
+          monospace;
+        letter-spacing: 0.14em;
+        color: var(--mu);
+        margin-top: 6px;
+      }
+      dialog {
+        margin: auto;
+        width: min(640px, 92vw);
+        max-height: 88vh;
+        overflow: auto;
+        border: 1px solid var(--b);
+        border-radius: 32px;
+        padding: 38px 36px;
+        background: #140d2e;
+        color: var(--tx);
+      }
+      dialog::backdrop {
+        background: rgba(8, 5, 18, 0.78);
+      }
+      dialog ul {
+        list-style: none;
+        padding: 0;
+        margin: 14px 0;
+      }
+      dialog li {
+        position: relative;
+        padding-left: 20px;
+        margin: 10px 0;
+        color: var(--mu);
+        font-size: 14px;
+      }
+      dialog li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 9px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--v);
+      }
+      .x {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--b);
+        background: rgba(30, 18, 66, 0.6);
+        color: var(--tx);
+        font-size: 18px;
+        cursor: pointer;
+      }
+      .nogl .stack,
+      .nogl .stack > .pn {
+        position: relative;
+      }
+      .nogl section {
+        height: auto !important;
+        margin: 0;
+      }
+      .nogl .pin {
+        position: relative;
+        height: auto;
+        min-height: 100vh;
+        padding: 90px 6vw 40px;
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+      .nogl .pn {
+        overflow: visible;
+      }
+      .nogl .hero,
+      .nogl .tl,
+      .nogl .stack,
+      .nogl footer {
+        position: relative;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        margin: 18px 0;
+        width: auto;
+      }
+      .nogl .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      @media (max-width: 760px) {
+        #nav {
+          left: 50%;
+          top: auto;
+          bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+          transform: translateX(-50%);
+          flex-direction: row;
+          gap: 8px;
+        }
+        .nb {
+          width: 38px;
+          height: 38px;
+        }
+        .nb span {
+          display: none;
+        }
+        #ctl {
+          right: auto;
+          left: 14px;
+          top: 14px;
+          bottom: auto;
+        }
+        #prog {
+          top: 14px;
+          right: 14px;
+          width: 46px;
+          height: 46px;
+        }
+        .cb input {
+          display: none;
+        }
+        .hero {
+          bottom: 96px;
+          left: 5vw;
+        }
+        .hero p {
+          font-size: 14px;
+        }
+        .tl {
+          top: 76px;
+          left: 5vw;
+          width: calc(100% - 100px);
+        }
+        .tl h2 {
+          font-size: 32px;
+        }
+        .stack {
+          left: 5vw;
+          width: 90vw;
+          bottom: 76px;
+        }
+        .pn {
+          border-radius: 26px;
+        }
+        .pn p {
+          font-size: 13px;
+        }
+        footer {
+          left: 5vw;
+          bottom: 80px;
+        }
+      }
+      @media (min-width: 761px) and (max-width: 1100px) {
+        .hero {
+          width: min(680px, 80vw);
+        }
+        .stack {
+          width: min(520px, 64vw);
+        }
+        .tl {
+          width: min(480px, 60vw);
+        }
+        h1 {
+          font-size: clamp(46px, 8.5vw, 92px);
+        }
+      }
+      @media (max-width: 760px) {
+        .pn {
+          max-height: calc(100svh - 76px - 150px);
+          overflow-y: auto;
+        }
+        .cd {
+          padding: 20px 20px 18px;
+        }
+        .cd-h {
+          gap: 12px;
+          margin-bottom: 12px;
+        }
+        .num {
+          width: 40px;
+          height: 40px;
+          font-size: 13px;
+        }
+        .cnt {
+          font-size: 10px;
+          padding: 4px 10px;
+        }
+        .tags {
+          gap: 6px;
+        }
+        .tag {
+          font-size: 10.5px;
+          padding: 5px 10px;
+          gap: 6px;
+        }
+        .tag::before {
+          width: 5px;
+          height: 5px;
+        }
+        .hl {
+          gap: 8px;
+          margin: 12px 0;
+        }
+        .hl li {
+          padding: 9px 11px;
+          border-radius: 16px;
+        }
+        .hl span {
+          font-size: 11.5px;
+        }
+        .pj .sub {
+          font-size: 11.5px;
+        }
+        .pj .sum {
+          display: -webkit-box;
+          -webkit-line-clamp: 3;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        .tl.compact {
+          top: 80px;
+          width: calc(100% - 96px);
+        }
+        .tl.compact .eb {
+          display: none;
+        }
+        .hrow {
+          gap: 4px 12px;
+        }
+        .hrow h2,
+        .hrow .pager {
+          margin: 0;
+        }
+        .tl.compact h2 {
+          font-size: 30px;
+        }
+        .tl.compact .pager {
+          gap: 6px;
+        }
+        .tl.compact .dot {
+          width: 34px;
+          height: 34px;
+        }
+        dialog {
+          padding: 28px 22px;
+          border-radius: 26px;
+        }
+        .cap {
+          padding: 10px 16px;
+        }
+        .row {
+          gap: 8px;
+        }
+        h1 {
+          font-size: clamp(40px, 12.5vw, 64px);
+        }
+      }
+      @media (max-width: 760px) and (max-height: 700px) {
+        .hl {
+          display: none;
+        }
+        .pj .sum {
+          -webkit-line-clamp: 2;
+        }
+      }
+      @media (max-height: 560px) {
+        .hero p {
+          display: none;
+        }
+        .hero {
+          bottom: 64px;
+        }
+        .stack {
+          bottom: 64px;
+        }
+        .pn {
+          padding: 16px 22px;
+          max-height: 70svh;
+          overflow-y: auto;
+        }
+        .tl {
+          top: 14px;
+        }
+        h2 {
+          font-size: 28px;
+        }
+        .pager {
+          margin-top: 8px;
+        }
+      }
+      .hero,
+      .tl {
+        text-shadow: 0 2px 16px rgba(9, 6, 18, 0.8);
+      }
+      .hero .cap,
+      .tl .cap,
+      .pn,
+      .eb {
+        text-shadow: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script>
+      (() => {
+        const { useState, useEffect, useRef, useCallback, memo } = React,
+          THR = THREE;
+        const html = htm.bind((t, p, ...c) =>
+          React.createElement(
+            t,
+            p && "class" in p
+              ? (({ class: c, ...r }) => ({ ...r, className: c }))(p)
+              : p,
+            ...c,
+          ),
+        );
+        const lerp = (a, b, t) => a + (b - a) * t,
+          cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)),
+          s01 = (v) => {
+            v = cl(v);
+            return v * v * (3 - 2 * v);
+          };
+        const RM = matchMedia("(prefers-reduced-motion:reduce)").matches,
+          MOB = innerWidth < 768,
+          LITE = MOB || (navigator.hardwareConcurrency || 8) <= 4;
+        const ss = (k, v) => {
+          try {
+            if (v === undefined) return sessionStorage.getItem(k);
+            sessionStorage.setItem(k, v);
+          } catch (e) {}
+        };
+
+        /* ===================== DATA (from the resume) ===================== */
+        const CFG = {
+          email: "ayaanshaikhhh.dev@gmail.com",
+          phone: "+918591531812",
+          phoneLabel: "+91 85915 31812",
+          linkedin: "https://linkedin.com/in/shaikhayaan-dev",
+          github: "https://github.com/ayaanshaikhhh",
+          resume: "",
+        };
+        const AUDIO_SRC = ""; // optional: your own licensed track; empty = built-in soft ambient
+        const SUMMARY =
+          "BSc IT (2026) specializing in the MERN stack, Next.js and TypeScript, with hands-on DevOps experience — secure REST APIs and authentication, plus automated CI/CD and GitOps deployments to Kubernetes on AWS EKS with security scanning and monitoring.";
+        const SKILLS = [
+          [
+            "Languages",
+            [
+              "JavaScript (ES6+)",
+              "TypeScript",
+              "Python",
+              "C",
+              "C++",
+              "HTML5",
+              "CSS3",
+            ],
+          ],
+          [
+            "Frontend",
+            [
+              "React.js",
+              "Next.js",
+              "Tailwind CSS",
+              "SCSS",
+              "ShadCN UI",
+              "Responsive Design",
+              "Component-Based Architecture",
+            ],
+          ],
+          [
+            "Backend",
+            [
+              "Node.js",
+              "Express.js",
+              "RESTful APIs",
+              "API Design",
+              "Middleware",
+              "Server-Side Rendering (SSR)",
+              "MVC Architecture",
+            ],
+          ],
+          ["Databases", ["MongoDB", "Mongoose ODM", "SQL", "Redis"]],
+          [
+            "Auth & Security",
+            [
+              "JWT",
+              "NextAuth.js",
+              "Session Management",
+              "Email Verification",
+              "Password Reset",
+              "Protected Routes",
+              "Input Validation (Zod)",
+              "Trivy",
+              "SonarQube",
+              "OWASP Dependency-Check",
+            ],
+          ],
+          [
+            "DevOps & Cloud",
+            [
+              "Docker",
+              "Kubernetes",
+              "AWS (EKS)",
+              "Jenkins",
+              "CI/CD",
+              "Argo CD (GitOps)",
+              "Prometheus",
+              "Grafana",
+              "Git",
+              "GitHub",
+            ],
+          ],
+        ];
+        const PROJECTS = [
+          {
+            t: "Wanderlust",
+            sub: "Automated CI/CD and GitOps Deployment Pipeline",
+            s: "An end-to-end DevOps pipeline for a full-stack web application, automating build, test, security scanning and deployment to cut manual release effort.",
+            tags: [
+              "Docker",
+              "Jenkins",
+              "Kubernetes (AWS EKS)",
+              "Argo CD",
+              "Prometheus",
+              "Grafana",
+              "Trivy",
+              "SonarQube",
+            ],
+            b: [
+              "Built an end-to-end DevOps pipeline for a full-stack web application, automating build, test, security scanning, and deployment to cut manual release effort.",
+              "Implemented CI/CD with Jenkins Shared Libraries, integrating Trivy, SonarQube, and OWASP Dependency-Check for vulnerability detection and code-quality gates.",
+              "Containerized the app with Docker, published images to Docker Hub, and deployed to a Kubernetes cluster on AWS EKS using GitOps with Argo CD.",
+              "Set up Prometheus and Grafana dashboards to monitor cluster resource usage and application health.",
+            ],
+            gh: "",
+            live: null,
+            hl: [
+              ["CI/CD", "Jenkins Shared Libraries"],
+              ["Security gates", "Trivy · SonarQube · OWASP Dependency-Check"],
+              ["GitOps", "Argo CD on AWS EKS"],
+              ["Monitoring", "Prometheus · Grafana"],
+            ],
+          },
+          {
+            t: "Messonimous",
+            sub: "Anonymous Messaging Platform",
+            s: "A full-stack platform where users receive honest feedback and messages anonymously, providing a private and safe way to communicate.",
+            tags: [
+              "Next.js",
+              "TypeScript",
+              "MongoDB",
+              "Mongoose",
+              "NextAuth.js",
+              "Zod",
+              "Tailwind CSS",
+            ],
+            b: [
+              "Developed a full-stack platform where users receive honest feedback and messages anonymously, providing a private and safe way to communicate.",
+              "Implemented secure authentication with NextAuth.js, including email verification, password reset, JWT sessions, and protected API routes.",
+              "Designed MongoDB/Mongoose data models for users, messages, sessions, and devices, with session revocation and Zod validation on all inputs.",
+              "Built message management and reply workflows with a responsive Tailwind CSS interface.",
+            ],
+            gh: "",
+            live: "",
+            hl: [
+              ["Auth", "NextAuth.js · JWT sessions"],
+              ["Account flows", "Email verification · password reset"],
+              ["Data", "MongoDB / Mongoose models"],
+              ["Validation", "Zod on all inputs"],
+            ],
+          },
+        ];
+        const NAV = ["Home", "Skills", "Projects", "Education", "Contact"];
+
+        /* ===================== UI PIECES ===================== */
+        const Chips = ({ a }) =>
+          a.map((x) => html`<span class="tag" key=${x}>${x}</span>`);
+        const Cap = ({ u, l, p }) =>
+          u
+            ? html`<a class="cap" href=${u} target="_blank" rel="noopener"
+                >${l} ↗</a
+              >`
+            : html`<a
+                class="cap ph"
+                href="#"
+                onClick=${(e) => e.preventDefault()}
+                >${l}</a
+              >`;
+
+        const Nav = memo(
+          ({ go }) =>
+            html`<nav id="nav" class="fx" aria-label="Sections">
+              ${NAV.map(
+                (n, i) =>
+                  html`<button
+                    key=${n}
+                    data-nav
+                    class=${"nb" + (i ? "" : " on")}
+                    aria-label=${n}
+                    onClick=${() => go(i)}
+                  >
+                    ${i + 1}<span>${n}</span>
+                  </button>`,
+              )}
+            </nav>`,
+        );
+        const Progress = memo(
+          ({ go }) =>
+            html`<div
+              id="prog"
+              class="fx"
+              role="button"
+              aria-label="Scroll progress, back to top"
+              onClick=${() => go(0)}
+            >
+              <svg viewBox="0 0 54 54">
+                <circle class="bg" cx="27" cy="27" r="22" />
+                <circle id="pr" cx="27" cy="27" r="22" />
+              </svg>
+            </div>`,
+        );
+        const Hero = memo(
+          ({ go }) =>
+            html`<section id="home" style=${{ height: "190vh" }}>
+              <div class="pin" data-pin>
+                <div class="hero">
+                  <h1 class="rv">Ayaan Shaikh</h1>
+                  <div class="role rv">
+                    Full Stack Developer (MERN) · DevOps
+                  </div>
+                  <p class="rv">${SUMMARY}</p>
+                  <div class="row rv">
+                    <button class="cap p" onClick=${() => go(2)}>
+                      View projects</button
+                    ><button class="cap" onClick=${() => go(4)}>
+                      Get in touch
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>`,
+        );
+        const Skills = memo(
+          ({ go }) =>
+            html`<section id="skills" style=${{ height: "380vh" }}>
+              <div class="pin" data-pin>
+                <div class="tl compact">
+                  <span class="eb rv">Technical skills</span>
+                  <div class="hrow">
+                    <h2 class="rv">Skills</h2>
+                    <div class="pager">
+                      ${SKILLS.map(
+                        (_, k) =>
+                          html`<button
+                            key=${k}
+                            class="dot"
+                            data-ds
+                            aria-label=${"Skill group " + (k + 1)}
+                            onClick=${() => go(1, k)}
+                          >
+                            ${k + 1}
+                          </button>`,
+                      )}
+                    </div>
+                  </div>
+                </div>
+                <div class="stack">
+                  ${SKILLS.map(
+                    ([n, l], k) =>
+                      html`<div key=${n} class="pn gl2" data-skill>
+                        <div class="cd">
+                          <div class="cd-h">
+                            <span class="num">0${k + 1}</span>
+                            <div>
+                              <small>Skill group</small>
+                              <h3>${n}</h3>
+                            </div>
+                            <span class="cnt">${l.length} skills</span>
+                          </div>
+                          <div class="tags"><${Chips} a=${l} /></div>
+                        </div>
+                      </div>`,
+                  )}
+                </div>
+              </div>
+            </section>`,
+        );
+        const Projects = memo(
+          ({ open, go }) =>
+            html`<section id="projects" style=${{ height: "380vh" }}>
+              <div class="pin" data-pin>
+                <div class="tl compact">
+                  <span class="eb rv">Selected work</span>
+                  <div class="hrow">
+                    <h2 class="rv">Projects</h2>
+                    <div class="pager">
+                      ${PROJECTS.map(
+                        (_, k) =>
+                          html`<button
+                            key=${k}
+                            class="dot"
+                            data-dp
+                            aria-label=${"Project " + (k + 1)}
+                            onClick=${() => go(2, k)}
+                          >
+                            ${k + 1}
+                          </button>`,
+                      )}
+                    </div>
+                  </div>
+                </div>
+                <div class="stack">
+                  ${PROJECTS.map(
+                    (p, k) =>
+                      html`<div key=${p.t} class="pn gl2 pj" data-proj>
+                        <div class="cd">
+                          <div class="cd-h">
+                            <span class="num">0${k + 1}</span>
+                            <div>
+                              <small>Featured project · 0${k + 1} / 02</small>
+                              <h3>${p.t}</h3>
+                            </div>
+                          </div>
+                          <p class="sub">${p.sub}</p>
+                          <p class="sum">${p.s}</p>
+                          <ul class="hl">
+                            ${p.hl.map(
+                              ([x, y]) =>
+                                html`<li key=${x}>
+                                  <small>${x}</small><span>${y}</span>
+                                </li>`,
+                            )}
+                          </ul>
+                          <div class="tags"><${Chips} a=${p.tags} /></div>
+                          <div class="row">
+                            <button class="cap p" onClick=${() => open(k)}>
+                              Details</button
+                            ><${Cap} u=${p.gh} l="GitHub" />${p.live !== null &&
+                            html`<${Cap} u=${p.live} l="Live" />`}
+                          </div>
+                        </div>
+                      </div>`,
+                  )}
+                </div>
+              </div>
+            </section>`,
+        );
+        const Education = memo(
+          () =>
+            html`<section id="education" style=${{ height: "200vh" }}>
+              <div class="pin" data-pin>
+                <div class="tl">
+                  <span class="eb rv">Background</span>
+                  <h2 class="rv">Education</h2>
+                </div>
+                <div class="stack">
+                  <div class="pn gl2 rv">
+                    <div class="cd">
+                      <div class="tln">
+                        <div>
+                          <small>2023 – 2026</small
+                          ><b
+                            >Bachelor of Science in Information Technology (BSc
+                            IT)</b
+                          ><span class="mu"
+                            >University of Mumbai · S. M. Shetty College,
+                            Powai</span
+                          >
+                        </div>
+                        <div>
+                          <small>2020 – 2022</small
+                          ><b>Higher Secondary Certificate (Science)</b
+                          ><span class="mu">Maharashtra Board</span>
+                        </div>
+                      </div>
+                      <p style=${{ marginBottom: 6 }}>Relevant coursework</p>
+                      <div class="tags">
+                        <${Chips}
+                          a=${[
+                            "Software Development",
+                            "Databases",
+                            "Web Technologies",
+                            "System Design",
+                            "Application Architecture",
+                          ]}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>`,
+        );
+        const Contact = memo(
+          () =>
+            html`<section id="contact" style=${{ height: "200vh" }}>
+              <div class="pin" data-pin>
+                <div class="tl">
+                  <span class="eb rv">Contact</span>
+                  <h2 class="rv">Let’s build something together.</h2>
+                  <p class="rv">
+                    Open to conversations about full-stack and DevOps work.
+                  </p>
+                  <div class="row rv">
+                    <${Cap} u=${"mailto:" + CFG.email} l="Email" /><${Cap}
+                      u=${"tel:" + CFG.phone}
+                      l=${CFG.phoneLabel}
+                    /><${Cap} u=${CFG.linkedin} l="LinkedIn" /><${Cap}
+                      u=${CFG.github}
+                      l="GitHub"
+                    /><${Cap} u=${CFG.resume} l="Resume" />
+                  </div>
+                </div>
+                <footer class="gl2">
+                  © ${new Date().getFullYear()} Ayaan Shaikh
+                </footer>
+              </div>
+            </section>`,
+        );
+
+        /* ===================== HOOKS ===================== */
+        function useMusic() {
+          const m = useRef({}),
+            [on, setOn] = useState(false),
+            [vol, setVol] = useState(+(ss("vol") || 0.5));
+          const CH = [
+              [53, 57, 60, 64],
+              [50, 53, 57, 60, 64],
+              [46, 50, 53, 57],
+              [48, 52, 55, 59],
+            ],
+            PE = [72, 74, 76, 79, 81, 84],
+            mf = (n) => 440 * 2 ** ((n - 69) / 12);
+          const note = (t, f, d, ty, g, dst, det = 0) => {
+            const c = m.current.ac,
+              o = c.createOscillator(),
+              e = c.createGain();
+            o.type = ty;
+            o.frequency.value = f;
+            o.detune.value = det;
+            e.gain.setValueAtTime(0, t);
+            e.gain.linearRampToValueAtTime(g, t + Math.min(2.6, d * 0.35));
+            e.gain.linearRampToValueAtTime(0, t + d);
+            o.connect(e);
+            e.connect(dst);
+            o.start(t);
+            o.stop(t + d + 0.05);
+          };
+          const sched = () => {
+            const s = m.current;
+            while (s.nt < s.ac.currentTime + 2) {
+              const c = CH[s.bar % 4];
+              c.forEach((n, i) => {
+                note(s.nt + i * 0.35, mf(n), 9, "sine", 0.05, s.pad, -5);
+                note(s.nt + i * 0.35, mf(n), 9, "triangle", 0.022, s.pad, 6);
+              });
+              note(s.nt, mf(c[0] - 24), 9, "sine", 0.09, s.mg);
+              for (let k = 0; k < 3; k++)
+                note(
+                  s.nt + 1.2 + k * 2.6 + Math.random() * 1.2,
+                  mf(PE[(Math.random() * 6) | 0]),
+                  4.5,
+                  "sine",
+                  0.035,
+                  s.dl,
+                );
+              s.nt += 8;
+              s.bar++;
+            }
+          };
+          const synthOn = (v) => {
+            const s = m.current;
+            if (!s.ac) {
+              const ac = new (
+                  window.AudioContext || window.webkitAudioContext
+                )(),
+                mg = ac.createGain();
+              mg.gain.value = 0;
+              mg.connect(ac.destination);
+              const pad = ac.createBiquadFilter();
+              pad.type = "lowpass";
+              pad.frequency.value = 900;
+              pad.connect(mg);
+              const dl = ac.createDelay(1.5);
+              dl.delayTime.value = 0.62;
+              const fb = ac.createGain();
+              fb.gain.value = 0.5;
+              dl.connect(fb);
+              fb.connect(dl);
+              dl.connect(mg);
+              const lf = ac.createOscillator(),
+                lg = ac.createGain();
+              lf.frequency.value = 0.05;
+              lg.gain.value = 350;
+              lf.connect(lg);
+              lg.connect(pad.frequency);
+              lf.start();
+              Object.assign(s, { ac, mg, pad, dl, bar: 0 });
+            }
+            s.ac.resume();
+            s.nt = s.ac.currentTime + 0.1;
+            clearInterval(s.tm);
+            s.tm = setInterval(sched, 500);
+            sched();
+            s.mg.gain.setTargetAtTime(v * 0.8, s.ac.currentTime, 1.5);
+          };
+          const start = useCallback(() => {
+            const s = m.current;
+            s.want = true;
+            ss("mus", "1");
+            setOn(true);
+            const v = s.vol ?? vol;
+            if (AUDIO_SRC) {
+              if (!s.au) {
+                s.au = new Audio(AUDIO_SRC);
+                s.au.loop = true;
+                s.au.onerror = () => {
+                  if (s.want) synthOn(s.vol ?? vol);
+                };
+              }
+              s.au.volume = v;
+              s.au.play().catch(() => synthOn(v));
+            } else synthOn(v);
+          }, [vol]);
+          const stop = useCallback(() => {
+            const s = m.current;
+            s.want = false;
+            ss("mus", "0");
+            setOn(false);
+            if (s.au) s.au.pause();
+            clearInterval(s.tm);
+            if (s.mg) s.mg.gain.setTargetAtTime(0, s.ac.currentTime, 0.4);
+          }, []);
+          const setV = (v) => {
+            m.current.vol = v;
+            setVol(v);
+            ss("vol", v);
+            const s = m.current;
+            if (s.au) s.au.volume = v;
+            if (s.mg && s.want)
+              s.mg.gain.setTargetAtTime(v * 0.8, s.ac.currentTime, 0.2);
+          };
+          useEffect(
+            () => () => {
+              const s = m.current;
+              clearInterval(s.tm);
+              if (s.ac) s.ac.close();
+            },
+            [],
+          );
+          return { on, vol, start, stop, setV };
+        }
+        function useMotion(fx) {
+          const [sens, setSens] = useState(+(ss("sens") || 5));
+          useEffect(() => {
+            fx.sens = sens;
+            ss("sens", sens);
+          }, [sens]);
+          useEffect(() => {
+            const kd = (e) => {
+              if (
+                e.key.toLowerCase() === "s" &&
+                !e.ctrlKey &&
+                !e.metaKey &&
+                !/INPUT|TEXTAREA/.test(document.activeElement.tagName)
+              )
+                fx.doShake();
+            };
+            addEventListener("keydown", kd);
+            return () => removeEventListener("keydown", kd);
+          }, []);
+          useEffect(
+            () => () => {
+              removeEventListener("devicemotion", fx.onMotion);
+              removeEventListener("deviceorientation", fx.onTilt);
+            },
+            [],
+          );
+          const request = useCallback(() => {
+            if (fx.listening) return;
+            const DM = window.DeviceMotionEvent,
+              DO = window.DeviceOrientationEvent;
+            if (!DM && !DO) return;
+            fx.listening = true;
+            const on = () => {
+              if (DM) addEventListener("devicemotion", fx.onMotion);
+              if (DO) addEventListener("deviceorientation", fx.onTilt);
+            };
+            (DM && DM.requestPermission
+              ? DM.requestPermission()
+              : DO && DO.requestPermission
+                ? DO.requestPermission()
+                : Promise.resolve("granted")
+            )
+              .then((r) => {
+                if (r === "granted") on();
+                else fx.listening = false;
+              })
+              .catch(() => {
+                fx.listening = false;
+              });
+          }, []);
+          return { sens, setSens, request };
+        }
+
+        /* ===================== 3D ENGINE: a night flight over the city ===================== */
+        function startScene(cv, root, fx, goRef) {
+          const G = THR;
+          let R;
+          try {
+            R = new G.WebGLRenderer({
+              canvas: cv,
+              antialias: !LITE,
+              powerPreference: "high-performance",
+            });
+          } catch (e) {
+            return null;
+          }
+          const $$ = (s) => [...root.querySelectorAll(s)],
+            secs = $$("main section"),
+            pins = $$("[data-pin]"),
+            nbs = $$("[data-nav]"),
+            skc = $$("[data-skill]"),
+            ppc = $$("[data-proj]"),
+            dS = $$("[data-ds]"),
+            dP = $$("[data-dp]"),
+            pr = root.querySelector("#pr");
+          let tops = [],
+            hs = [];
+          const calc = () => {
+            tops = secs.map((s) => s.offsetTop);
+            hs = secs.map((s) => s.offsetHeight);
+          };
+          const lenis =
+              window.Lenis && !RM
+                ? new Lenis({ lerp: 0.12, wheelMultiplier: 1.6 })
+                : null,
+            disp = [];
+          goRef.current = (i, k) => {
+            calc();
+            let f = i ? 0.1 : 0;
+            if (i == 2 && k != null) f = 0.05 + 0.9 * k;
+            if (i == 1 && k != null) f = 0.06 + (0.88 * k) / 5;
+            const y = i ? tops[i] + f * (hs[i] - innerHeight) : 0;
+            lenis
+              ? lenis.scrollTo(y, { duration: 1.5 })
+              : scrollTo({ top: y, behavior: RM ? "auto" : "smooth" });
+          };
+          R.setPixelRatio(Math.min(devicePixelRatio, LITE ? 1.5 : 2));
+          const S = new G.Scene(),
+            cam = new G.PerspectiveCamera(
+              55,
+              innerWidth / innerHeight,
+              0.5,
+              5000,
+            ),
+            V = (x, y, z) => new G.Vector3(x, y, z);
+          const U = {
+            uSunDir: { value: V(-0.6, 0.3, 0.5).normalize() },
+            uSunCol: { value: V(1, 0.8, 0.9) },
+            uAmb: { value: V(0.45, 0.4, 0.62) },
+            uSkyH: { value: V(0.8, 0.6, 0.9) },
+            uFogC: { value: V(0.8, 0.6, 0.9) },
+            uSkyT: { value: V(0.1, 0.07, 0.3) },
+            uNight: { value: 0 },
+            uFog: { value: 0.0016 },
+            uK: { value: 0 },
+            uT: { value: 0 },
+          };
+          S.fog = new G.FogExp2(0x8050b0, 0.0011);
+          let sd = 11;
+          const rr = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+          const PRE =
+            "uniform vec3 uSunDir,uSunCol,uAmb,uSkyH,uFogC;uniform float uNight,uFog;varying vec3 vW,vN;varying float vS,vK;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}vec3 fg(vec3 c){float d=length(cameraPosition-vW);return mix(c,uFogC,1.-exp(-uFog*uFog*d*d));}";
+          const VS =
+            "uniform float uK,uT;attribute float aS,aK;varying vec3 vW,vN;varying float vS,vK;void main(){vec3 p=position+uK*.5*vec3(sin(position.y*.2+uT*38.),0.,cos(position.y*.17+uT*33.));vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);vS=aS;vK=aK;gl_Position=projectionMatrix*viewMatrix*w;}";
+          const FB = `void main(){vec3 N=normalize(vN);vec3 Ld=uAmb+uSunCol*max(dot(N,uSunDir),0.);vec3 col;
+ if(vK<.5&&N.y<.5){float u=abs(N.x)>.5?vW.z:vW.x;float cw=step(.72,vS);vec2 g=vec2(u/mix(2.7,1.5,cw)+vS*19.,vW.y/mix(3.0,3.4,cw));vec2 id=floor(g),f=fract(g);
+  vec3 wall=vS<.22?vec3(.52,.33,.27):vS<.45?vec3(.66,.62,.55):vS<.62?vec3(.5,.5,.53):vS<.72?vec3(.6,.57,.5):vec3(.28,.32,.4);
+  wall*=(.82+.26*h(vec2(floor(u*.8+vS*30.),1.)))*(.86+.22*h(floor(vW.xz*.4)+floor(vW.y*.4)));
+  vec2 e=(f-.5)*vec2(1.,mix(.9,1.2,cw));float wd=length(e);float gl=1.-smoothstep(mix(.2,.3,cw),mix(.36,.5,cw),wd);
+  float lit=step(1.-mix(.12,.6,uNight),h(id+vS*7.))*gl;vec3 gc=mix(uSkyH*.55+.06,vec3(.03,.03,.08),uNight*.8)*(.7+.5*h(id+2.));
+  col=mix(wall*Ld,gc*(.6+.5*Ld),gl);vec3 lc=mix(vec3(.8,.66,1.),vec3(1.,.78,.98),h(id+3.));col+=lc*lit*(.4+.9*uNight)*(1.-smoothstep(0.,.5,wd))*1.1;col*=mix(.6,1.,smoothstep(0.,40.,vW.y));}
+ else if(N.y>.5)col=vec3(.2,.19,.22)*(.8+.4*h(floor(vW.xz)))*Ld*1.2;
+ else col=(vK<1.5?vec3(.3,.3,.33):vK<2.5?vec3(.36,.24,.15):vec3(.08))*Ld;
+ gl_FragColor=vec4(fg(col),1.);}`;
+          const FG = `uniform float uT;uniform vec3 uSkyT;float W(float z){return mix(125.+8.*sin(z*.01),0.,smoothstep(250.,430.,z));}
+ float sdb(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+ void main(){vec2 p=vW.xz;float d=W(p.y)-abs(p.x);vec3 col;
+ if(d<0.){vec2 q=p*.03;float tt=uT*.25;vec3 V=normalize(cameraPosition-vW);float a1=q.x*3.+tt*2.,a2=q.y*4.-tt*1.7,a3=(q.x+q.y)*8.+tt*3.;
+  vec3 n=normalize(vec3(-(cos(a1)*.04+cos(a3)*.035),1.,-(cos(a2)*.04+cos(a3)*.035)));float fr=.04+.96*pow(1.-max(dot(n,V),0.),5.);vec3 Rf=reflect(-V,n);vec3 sk=mix(uFogC,uSkyT,smoothstep(0.,.55,Rf.y));
+  vec3 deep=mix(vec3(.07,.045,.24),vec3(.02,.015,.1),uNight),shal=mix(vec3(.2,.14,.46),vec3(.06,.04,.2),uNight);col=mix(deep,shal,exp(d*.012));col=mix(col,sk,fr);
+  float sp=pow(max(sin(a1)*sin(a2)*.5+.5*sin(a3),0.),5.);col+=vec3(.75,.6,1.)*sp*(.25+.5*uNight);
+  col+=vec3(.7,.5,1.)*exp(d*.03)*(.4+.6*h(vec2(floor(p.y*.6),3.)))*(.55+.45*sin(p.y*.3+a1))*uNight*.3;col+=vec3(.85,.8,1.)*(1.-smoothstep(0.,3.,-d))*(.5+.5*sin(p.y*.45+uT*1.2))*.3;}
+ else{float ax=abs(mod(p.x+30.,60.)-30.),sz=abs(mod(p.y+13.,26.)-13.);bool rA=ax<5.,rS=sz<3.5;float rd=(rA||rS)?1.:0.;
+  col=(ax<7.||sz<5.5)?vec3(.38,.37,.4):vec3(.24,.23,.27)*(.85+.3*h(floor(p*.25)));if(rd>.5){col=vec3(.07,.07,.09);if(rA&&!rS&&ax<.22)col=vec3(.55,.45,.12);if(rA&&!rS&&abs(ax-2.5)<.07&&mod(p.y,6.)<3.)col=vec3(.55);}
+  float pk=sdb(p-vec2(0.,-1025.),vec2(50.,125.),16.);if(pk<0.){col=mix(vec3(.1,.2,.12),vec3(.17,.29,.16),h(floor(p*.8)));rd=0.;if(length(p-vec2(0.,-1030.))<15.)col=vec3(.12,.14,.34);}
+  col*=uAmb*1.5+uSunCol*.3;col+=vec3(.55,.36,1.)*rd*uNight*.25*(.6+.4*h(floor(p*.3)));col=mix(col,vec3(.7,.6,.9),(1.-smoothstep(0.,3.,d))*.4);}
+ gl_FragColor=vec4(fg(col),1.);}`;
+          const sh3 = (f) =>
+              new G.ShaderMaterial({
+                uniforms: U,
+                vertexShader: VS,
+                fragmentShader: PRE + f,
+              }),
+            bM = sh3(FB),
+            gM = sh3(FG);
+          const skyTop = { value: V(0, 0, 0) };
+          const sky = new G.Mesh(
+            new G.SphereGeometry(3000, 32, 16),
+            new G.ShaderMaterial({
+              side: G.BackSide,
+              depthWrite: false,
+              fog: false,
+              uniforms: { uTop: skyTop, uBot: U.uFogC },
+              vertexShader:
+                "varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+              fragmentShader:
+                "varying vec3 vD;uniform vec3 uTop,uBot;void main(){float t=smoothstep(-.02,.6,vD.y);vec3 c=mix(uBot,uTop,pow(t,.65));c+=vec3(.5,.25,.7)*exp(-pow((vD.y-.04)*9.,2.))*.25;gl_FragColor=vec4(c,1.);}",
+            }),
+          );
+          sky.renderOrder = -1;
+          S.add(sky);
+          const ground = new G.Mesh(
+            new G.PlaneGeometry(3600, 3800).rotateX(-Math.PI / 2),
+            gM,
+          );
+          ground.position.set(0, 0, -700);
+          S.add(ground);
+          /* skyline: one merged mesh, facades are procedural windows */
+          const GP = [],
+            GN = [],
+            GS = [],
+            GK = [],
+            UBn = new G.BoxGeometry(1, 1, 1)
+              .translate(0, 0.5, 0)
+              .toNonIndexed(),
+            CYn = new G.CylinderGeometry(1, 1, 1, 16)
+              .translate(0, 0.5, 0)
+              .toNonIndexed(),
+            CNn = new G.ConeGeometry(1, 1, 12)
+              .translate(0, 0.5, 0)
+              .toNonIndexed();
+          const add = (g, x, y, z, sx, sy, sz, s2, k) => {
+            const p = g.attributes.position,
+              n = g.attributes.normal;
+            for (let i = 0; i < p.count; i++) {
+              GP.push(
+                x + p.getX(i) * sx,
+                y + p.getY(i) * sy,
+                z + p.getZ(i) * sz,
+              );
+              GN.push(n.getX(i), n.getY(i), n.getZ(i));
+              GS.push(s2);
+              GK.push(k);
+            }
+          };
+          const LA = [92, -440],
+            LB = [92, -640];
+          for (let j = 9; j >= -58; j--) {
+            const zc = 26 * j;
+            if (zc > 240) continue;
+            for (const bx of [-90, -30, 30, 90])
+              for (let l = 0; l < 2; l++) {
+                const lx = bx + (l ? 11 : -11),
+                  lz = zc,
+                  inPark = Math.abs(lx) < 66 && lz < -880 && lz > -1170;
+                if (inPark) continue;
+                if (
+                  Math.hypot(lx - LA[0], lz - LA[1]) < 28 ||
+                  Math.hypot(lx - LB[0], lz - LB[1]) < 28
+                )
+                  continue;
+                if (LITE && rr() < 0.3) continue;
+                const zone =
+                    (lz < 150 && lz > -80 ? 1 : 0) * 0.8 +
+                    (lz < -200 && lz > -760 ? 1 : 0) * 1,
+                  cap = Math.abs(lx) < 50 ? 55 : 145,
+                  H = Math.min(
+                    cap,
+                    12 +
+                      Math.pow(rr(), 1.5) *
+                        (48 + 130 * Math.min(1, zone + 0.15)),
+                  ),
+                  s2 = H > 100 ? 0.72 + rr() * 0.28 : rr() * 0.7,
+                  n = H > 110 ? 3 : H > 45 ? 2 : 1,
+                  fr = [[1], [0.62, 0.38], [0.5, 0.3, 0.2]][n - 1];
+                let y = 0,
+                  w = 19 + rr() * 3,
+                  d = 14 + rr() * 2;
+                fr.forEach((q) => {
+                  const hh = H * q;
+                  add(UBn, lx, y, lz, w, hh, d, s2, 0);
+                  y += hh;
+                  w *= 0.8;
+                  d *= 0.82;
+                });
+                if (H > 110 && rr() > 0.4) {
+                  add(CNn, lx, y, lz, 1.2, H * 0.12, 1.2, s2, 3);
+                  add(CYn, lx, y, lz, 0.22, H * 0.16, 0.22, s2, 3);
+                } else {
+                  add(UBn, lx + 2, y, lz, 5, 3, 4, s2, 1);
+                  if (H < 90 && rr() > 0.35) {
+                    [
+                      [-1, -1],
+                      [1, -1],
+                      [-1, 1],
+                      [1, 1],
+                    ].forEach(([a, b]) =>
+                      add(
+                        UBn,
+                        lx - 3 + a * 0.9,
+                        y,
+                        lz + b * 0.9,
+                        0.2,
+                        2.4,
+                        0.2,
+                        0,
+                        1,
+                      ),
+                    );
+                    add(CYn, lx - 3, y + 2.4, lz, 1.3, 2.6, 1.3, 0, 2);
+                    add(CNn, lx - 3, y + 5, lz, 1.5, 1.4, 1.5, 0, 2);
+                  }
+                }
+              }
+          }
+          /* landmark A: stepped art-deco spire; landmark B: slim glass tower with crown */
+          [
+            [52, 26, 0.5],
+            [36, 21, 0.5],
+            [26, 15, 0.5],
+            [18, 10, 0.5],
+          ].reduce((y, [hh, w, s2]) => {
+            add(UBn, LA[0], y, LA[1], w, hh, w, s2, 0);
+            return y + hh;
+          }, 0);
+          add(CNn, LA[0], 132, LA[1], 5, 22, 5, 0.3, 3);
+          add(CYn, LA[0], 154, LA[1], 0.35, 16, 0.35, 0.3, 3);
+          add(CYn, LB[0], 0, LB[1], 11, 128, 11, 0.9, 0);
+          add(CYn, LB[0], 128, LB[1], 7, 14, 7, 0.9, 0);
+          add(CYn, LB[0], 142, LB[1], 0.3, 14, 0.3, 0.3, 3);
+          const bg = new G.BufferGeometry();
+          bg.setAttribute("position", new G.Float32BufferAttribute(GP, 3));
+          bg.setAttribute("normal", new G.Float32BufferAttribute(GN, 3));
+          bg.setAttribute("aS", new G.Float32BufferAttribute(GS, 1));
+          bg.setAttribute("aK", new G.Float32BufferAttribute(GK, 1));
+          const city = new G.Mesh(bg, bM);
+          city.frustumCulled = false;
+          S.add(city);
+          const hemi = new G.HemisphereLight(0xffffff, 0x222233, 0.8),
+            sun = new G.DirectionalLight(0xe0b0ff, 1);
+          sun.position.set(-60, 30, 50);
+          S.add(hemi, sun);
+          const gtx = (a, b) => {
+            const k = document.createElement("canvas");
+            k.width = k.height = 128;
+            const x = k.getContext("2d"),
+              g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+            g.addColorStop(0, a);
+            g.addColorStop(0.35, b);
+            g.addColorStop(1, "rgba(139,92,246,0)");
+            x.fillStyle = g;
+            x.fillRect(0, 0, 128, 128);
+            return new G.CanvasTexture(k);
+          };
+          const glow = gtx("rgba(240,228,255,1)", "rgba(167,139,250,.35)");
+          /* crown ring + project beacons (glowing purple rings above each landmark) */
+          const bm = (c, o = 1) =>
+              new G.MeshBasicMaterial({
+                color: c,
+                transparent: o < 1,
+                opacity: o,
+              }),
+            adm = (c) =>
+              new G.MeshBasicMaterial({
+                color: c,
+                transparent: true,
+                opacity: 0.14,
+                depthWrite: false,
+                blending: G.AdditiveBlending,
+                side: G.DoubleSide,
+              });
+          const crown = new G.Mesh(
+            new G.TorusGeometry(8, 0.5, 10, 48).rotateX(Math.PI / 2),
+            bm(0xd8c8ff),
+          );
+          crown.position.set(LB[0], 136, LB[1]);
+          S.add(crown);
+          const BCN = [
+              [LA[0], 198, LA[1], 170],
+              [LB[0], 176, LB[1], 156],
+            ],
+            BG = [],
+            BD = [];
+          BCN.forEach(([x, y, z, top], k) => {
+            const g = new G.Group();
+            g.position.set(x, y, z);
+            g.add(
+              new G.Mesh(new G.TorusGeometry(13, 0.5, 12, 80), bm(0xc4a8ff)),
+            );
+            const d = new G.Mesh(new G.CircleGeometry(12.6, 48), adm(0x8b5cf6));
+            d.userData.k = k;
+            g.add(d);
+            BD.push(d);
+            const bam = new G.Mesh(
+              new G.CylinderGeometry(0.18, 0.18, y - top, 6),
+              bm(0xa78bfa, 0.5),
+            );
+            bam.position.y = -(y - top) / 2;
+            g.add(bam);
+            const sp = new G.Sprite(
+              new G.SpriteMaterial({
+                map: glow,
+                transparent: true,
+                blending: G.AdditiveBlending,
+                depthWrite: false,
+                opacity: 0.6,
+              }),
+            );
+            sp.scale.set(70, 70, 1);
+            g.add(sp);
+            S.add(g);
+            BG.push(g);
+          });
+          /* clouds the camera drifts through + stars */
+          const sp3 = [];
+          for (let i = 0; i < (LITE ? 500 : 900); i++) {
+            const th = rr() * 6.283,
+              ph = Math.acos(rr() * 0.95);
+            sp3.push(
+              Math.cos(th) * Math.sin(ph) * 2800,
+              Math.cos(ph) * 2800,
+              Math.sin(th) * Math.sin(ph) * 2800,
+            );
+          }
+          const stg = new G.BufferGeometry();
+          stg.setAttribute("position", new G.Float32BufferAttribute(sp3, 3));
+          const stars = new G.Points(
+            stg,
+            new G.PointsMaterial({
+              map: glow,
+              size: 6,
+              sizeAttenuation: false,
+              transparent: true,
+              depthWrite: false,
+              blending: G.AdditiveBlending,
+              opacity: 0,
+              fog: false,
+            }),
+          );
+          stars.frustumCulled = false;
+          S.add(stars);
+          /* suspension bridge over the river at the end of the tour */
+          const stone = new G.MeshStandardMaterial({
+              color: 0x8a7f78,
+              roughness: 0.95,
+            }),
+            steel = new G.MeshStandardMaterial({
+              color: 0x3a3350,
+              roughness: 0.6,
+            }),
+            BZ0 = -1300,
+            tw = (x) => {
+              const sh = new G.Shape();
+              sh.moveTo(-17, -2);
+              sh.lineTo(17, -2);
+              sh.lineTo(17, 84);
+              sh.lineTo(-17, 84);
+              sh.closePath();
+              const hl = new G.Path();
+              hl.moveTo(-9, 16);
+              hl.lineTo(-9, 40);
+              hl.quadraticCurveTo(-9, 54, 0, 60);
+              hl.quadraticCurveTo(9, 54, 9, 40);
+              hl.lineTo(9, 16);
+              hl.closePath();
+              sh.holes.push(hl);
+              const m = new G.Mesh(
+                new G.ExtrudeGeometry(sh, {
+                  depth: 12,
+                  bevelEnabled: false,
+                  curveSegments: 10,
+                })
+                  .rotateY(Math.PI / 2)
+                  .translate(x - 6, 0, BZ0),
+                stone,
+              );
+              S.add(m);
+            };
+          tw(250);
+          tw(420);
+          const deck = new G.Mesh(new G.BoxGeometry(440, 2.5, 16), steel);
+          deck.position.set(340, 15, BZ0);
+          S.add(deck);
+          const ly = [],
+            lt = [],
+            yAt = (j, u) =>
+              j == 0
+                ? 32 + 52 * Math.pow(2 * u - 1, 2)
+                : (j == 1 ? 17 + 67 * u : 84 - 67 * u) - 5 * Math.sin(u * 3.14);
+          [-1, 1].forEach((sz) =>
+            [
+              [250, 420],
+              [130, 250],
+              [420, 560],
+            ].forEach(([a, b], j) => {
+              const pts = [];
+              for (let t = 0; t <= 24; t++) {
+                const u = t / 24;
+                pts.push(V(lerp(a, b, u), yAt(j, u), BZ0 + sz * 9));
+              }
+              S.add(
+                new G.Mesh(
+                  new G.TubeGeometry(new G.CatmullRomCurve3(pts), 48, 0.5, 6),
+                  steel,
+                ),
+              );
+              for (let x = a + 9; x < b; x += 10) {
+                const y = yAt(j, (x - a) / (b - a));
+                ly.push(x, y, BZ0 + sz * 9, x, 16.3, BZ0 + sz * 8);
+              }
+              lt.push(
+                ...[...Array(40)].flatMap((_, n) => [
+                  lerp(a, b, n / 40),
+                  yAt(j, n / 40) + 0.5,
+                  BZ0 + sz * 9,
+                ]),
+              );
+            }),
+          );
+          for (let x = 130; x < 560; x += 10)
+            [-8, 8].forEach((z) => lt.push(x, 17.5, BZ0 + z));
+          const lg = new G.BufferGeometry();
+          lg.setAttribute("position", new G.Float32BufferAttribute(ly, 3));
+          S.add(
+            new G.LineSegments(
+              lg,
+              new G.LineBasicMaterial({ color: 0x6a5a9a }),
+            ),
+          );
+          const lpg = new G.BufferGeometry();
+          lpg.setAttribute("position", new G.Float32BufferAttribute(lt, 3));
+          const bl = new G.Points(
+            lpg,
+            new G.PointsMaterial({
+              map: glow,
+              color: 0xd8c8ff,
+              size: 5,
+              transparent: true,
+              depthWrite: false,
+              blending: G.AdditiveBlending,
+              opacity: 0,
+            }),
+          );
+          S.add(bl);
+          /* flight path: forward over the skyline, never through it */
+          const WP = [
+              [20, 260, 560],
+              [8, 205, 340],
+              [0, 196, 120],
+              [-4, 192, -200],
+              [4, 190, -330],
+              [6, 190, -430],
+              [8, 190, -530],
+              [0, 190, -700],
+              [0, 190, -860],
+              [0, 175, -1050],
+              [60, 150, -1240],
+            ],
+            LP = [
+              [0, 60, 100],
+              [0, 60, 40],
+              [0, 70, -140],
+              [30, 80, -380],
+              [92, 150, -440],
+              [92, 150, -540],
+              [92, 140, -640],
+              [0, 60, -900],
+              [0, 20, -1020],
+              [120, 40, -1250],
+              [260, 50, -1300],
+            ];
+          const cP = new G.CatmullRomCurve3(
+              WP.map((p) => V(...p)),
+              false,
+              "centripetal",
+            ),
+            cL = new G.CatmullRomCurve3(
+              LP.map((p) => V(...p)),
+              false,
+              "centripetal",
+            ),
+            SR = [
+              [0, 2],
+              [2, 4],
+              [4, 6],
+              [6, 8],
+              [8, 10],
+            ],
+            N1 = 10;
+          const D = V(0, 0, 0),
+            tp = V(0, 0, 0),
+            tl = V(0, 0, 0),
+            cp = V(0, 0, 0),
+            lp = V(0, 0, 0);
+          const camState = (i, f) => {
+            const [a, b] = SR[i],
+              t = (a + f * (b - a)) / N1;
+            cP.getPoint(t, tp);
+            cL.getPoint(t, tl);
+            if (cam.aspect < 1) {
+              D.subVectors(tp, tl).multiplyScalar(1 + (1 - cam.aspect) * 0.6);
+              tp.copy(tl).add(D);
+            }
+          };
+          const KS = [
+              [
+                [0.1, 0.07, 0.3],
+                [0.5, 0.3, 0.7],
+              ],
+              [
+                [0.08, 0.05, 0.24],
+                [0.4, 0.22, 0.6],
+              ],
+              [
+                [0.03, 0.02, 0.1],
+                [0.22, 0.12, 0.42],
+              ],
+            ],
+            mix3 = (a, b, t) => a.map((v, i) => lerp(v, b[i], t)),
+            skyAt = (n) =>
+              n < 0.5
+                ? [0, 1].map((j) => mix3(KS[0][j], KS[1][j], n * 2))
+                : [0, 1].map((j) => mix3(KS[1][j], KS[2][j], (n - 0.5) * 2));
+          const rs = document.documentElement.style,
+            clk = new G.Clock(),
+            ray = new G.Raycaster(),
+            mv = new G.Vector2(),
+            DX = [-0.12, -0.17, -0.17, -0.17, -0.14],
+            DY = [0.1, 0.13, 0.13, 0.12, 0.1];
+          let tS = -1,
+            mx = 0,
+            my = 0,
+            sx = 0,
+            sy = 0,
+            cur = -1,
+            init = false,
+            jx = 0,
+            jy = 0,
+            jr = 0,
+            shaking = false,
+            pq = -1,
+            sq = -1,
+            hov = -1,
+            rx = 0,
+            ry = 0;
+          const pm = (e) => {
+            if (fx.tilt) return;
+            rx = (e.clientX / innerWidth) * 2 - 1;
+            ry = (e.clientY / innerHeight) * 2 - 1;
+            mv.set(rx, -ry);
+          };
+          addEventListener("pointermove", pm);
+          const cl2 = () => {
+            if (cur == 2 && hov >= 0) goRef.current(2, hov);
+          };
+          cv.addEventListener("click", cl2);
+          const sizeUp = () => {
+            R.setSize(innerWidth, innerHeight, false);
+            cam.aspect = innerWidth / innerHeight;
+            calc();
+          };
+          addEventListener("resize", sizeUp);
+          sizeUp();
+          const scrub = (els, q, dx) =>
+            els.forEach((e, k) => {
+              const d = k - q,
+                a = Math.abs(d),
+                op = cl(1.15 - a * 1.9);
+              e.style.opacity = op;
+              e.style.transform = `translate3d(${d * dx}px,${a * 18}px,0) scale(${1 - a * 0.05})`;
+              e.style.pointerEvents = a < 0.5 ? "auto" : "none";
+            });
+          const tick = () => {
+            if (lenis) lenis.raf(performance.now());
+            const dt = Math.min(clk.getDelta(), 0.05),
+              t = clk.elapsedTime,
+              vh = innerHeight,
+              W = innerWidth,
+              y = scrollY,
+              sp = RM ? 0 : 1;
+            let i = 0;
+            tops.forEach((v, j) => {
+              if (y >= v - 2) i = j;
+            });
+            const u = cl((y - tops[i]) / Math.max(1, hs[i] - vh));
+            camState(i, u);
+            if (!init) {
+              cp.copy(tp);
+              lp.copy(tl);
+            }
+            const k = 1 - Math.exp(-dt * 4);
+            cp.lerp(tp, k);
+            lp.lerp(tl, k);
+            rx = fx.tilt ? fx.rx : rx;
+            ry = fx.tilt ? fx.ry : ry;
+            mx = lerp(mx, rx, 0.06);
+            my = lerp(my, ry, 0.06);
+            if (fx.shake > 0.003) {
+              fx.shake *= Math.exp(-dt * 3);
+              const s = fx.shake,
+                n = t * 38;
+              jx = (Math.sin(n * 1.3) + Math.sin(n * 2.9)) * 0.5 * s;
+              jy = (Math.cos(n * 1.7) + Math.sin(n * 3.3)) * 0.5 * s;
+              jr = Math.sin(n * 2.1) * s;
+              shaking = true;
+              rs.setProperty("--sx", (jx * 7).toFixed(2) + "px");
+              rs.setProperty("--sy", (jy * 6).toFixed(2) + "px");
+              rs.setProperty("--sr", (jr * 0.5).toFixed(3) + "deg");
+            } else if (shaking) {
+              fx.shake = jx = jy = jr = 0;
+              shaking = false;
+              ["--sx", "--sy", "--sr"].forEach((p) => rs.removeProperty(p));
+            }
+            rs.setProperty("--tx", (mx * sp).toFixed(3));
+            rs.setProperty("--ty", (my * sp).toFixed(3));
+            const nn = s01(
+                i == 0
+                  ? u * 0.35
+                  : i == 1
+                    ? 0.35 + u * 0.25
+                    : i == 2
+                      ? 0.6 + u * 0.15
+                      : i == 3
+                        ? 0.75 + u * 0.1
+                        : 0.85 + u * 0.15,
+              ),
+              [top, bot] = skyAt(nn);
+            skyTop.value.set(...top);
+            U.uFogC.value.set(...bot);
+            U.uSkyH.value.set(...bot);
+            S.fog.color.setRGB(...bot);
+            U.uSkyT.value.set(...top);
+            U.uNight.value = nn;
+            U.uK.value = fx.shake;
+            U.uT.value = t;
+            U.uFog.value = S.fog.density = lerp(0.0011, 0.0009, nn);
+            U.uSunCol.value
+              .set(1, 0.78, 0.95)
+              .multiplyScalar(Math.pow(1 - nn, 1.3) * 1.05 + 0.04);
+            U.uAmb.value.set(...mix3([0.46, 0.4, 0.64], [0.1, 0.08, 0.2], nn));
+            hemi.color.setRGB(...top);
+            hemi.groundColor.setRGB(bot[0] * 0.4, bot[1] * 0.4, bot[2] * 0.4);
+            hemi.intensity = lerp(0.9, 0.4, nn);
+            sun.intensity = Math.max(0.04, 1.2 * (1 - nn * 1.2));
+            bl.material.opacity = 0.25 + nn * 0.7;
+            stars.material.opacity = nn * 0.9;
+            cam.position.copy(cp);
+            cam.position.x += mx * 2.4 * sp + jx * 0.6;
+            cam.position.y += -my * 1.5 * sp + jy * 0.6;
+            cam.lookAt(lp);
+            cam.rotateZ(jr * 0.02 + mx * 0.03 * sp);
+            const k2 = 1 - Math.exp(-dt * 3);
+            const mo = W < 768;
+            sx = lerp(sx, (mo ? 0 : DX[i]) * W, k2);
+            sy = lerp(sy, (mo ? DY[i] : 0) * vh, k2);
+            cam.setViewOffset(W, vh, sx, sy, W, vh);
+            sky.position.copy(cam.position);
+            stars.position.copy(cam.position);
+            hov = -1;
+            if (i == 2 && !MOB && sp) {
+              ray.setFromCamera(mv, cam);
+              const h = ray.intersectObjects(BD)[0];
+              if (h) hov = h.object.userData.k;
+            }
+            cv.style.cursor = hov >= 0 ? "pointer" : "";
+            BG.forEach((b, j) => {
+              b.rotation.y = Math.sin(t * 0.6 + j) * 0.25 * sp;
+              b.scale.setScalar(lerp(b.scale.x, j == hov ? 1.12 : 1, 0.12));
+            });
+            crown.rotation.y += dt * 0.3 * sp;
+            const o =
+              i == 0
+                ? cl((1 - u) / 0.22)
+                : i == 4
+                  ? cl(u / 0.12)
+                  : Math.min(cl(u / 0.1), cl((1 - u) / 0.1));
+            pins.forEach((p, j) => {
+              const v = j == i ? o : 0;
+              p.style.setProperty("--po", v);
+              p.style.visibility = v > 0.02 ? "visible" : "hidden";
+            });
+            if (i != cur) {
+              cur = i;
+              nbs.forEach((b, j) => b.classList.toggle("on", j == i));
+            }
+            if (i == 1) {
+              const q = cl((u - 0.06) / 0.88) * 5;
+              scrub(skc, q, 70);
+              const r = Math.round(q);
+              if (r != sq) {
+                sq = r;
+                dS.forEach((d, j) => d.classList.toggle("on", j == r));
+              }
+            }
+            if (i == 2) {
+              const q = cl((u - 0.05) / 0.9);
+              scrub(ppc, q, 70);
+              const r = Math.round(q);
+              if (r != pq) {
+                pq = r;
+                dP.forEach((d, j) => d.classList.toggle("on", j == r));
+              }
+            }
+            init = true;
+            R.render(S, cam);
+          };
+          gsap.registerPlugin(ScrollTrigger);
+          gsap.defaults({ duration: RM ? 0 : 0.9, ease: "power3.out" });
+          if (lenis) lenis.on("scroll", ScrollTrigger.update);
+          const st = [
+            ScrollTrigger.create({
+              start: 0,
+              end: "max",
+              onUpdate: (s) =>
+                (pr.style.strokeDashoffset = 138.2 * (1 - s.progress)),
+            }),
+          ];
+          secs.forEach((s, i) => {
+            if (i)
+              st.push(
+                ScrollTrigger.create({
+                  trigger: s,
+                  start: "top 60%",
+                  onEnter: () =>
+                    gsap.fromTo(
+                      s.querySelectorAll(".rv"),
+                      { y: 30, autoAlpha: 0 },
+                      { y: 0, autoAlpha: 1, stagger: 0.1, overwrite: true },
+                    ),
+                }),
+              );
+          });
+          gsap.ticker.add(tick);
+          gsap.ticker.lagSmoothing(0);
+          calc();
+          addEventListener("load", calc);
+          return {
+            dispose() {
+              gsap.ticker.remove(tick);
+              st.forEach((s) => s.kill());
+              removeEventListener("pointermove", pm);
+              removeEventListener("resize", sizeUp);
+              cv.removeEventListener("click", cl2);
+              if (lenis) lenis.destroy();
+              R.dispose();
+            },
+          };
+        }
+
+        /* ===================== APP ===================== */
+        function App() {
+          const root = useRef(null),
+            cv = useRef(null),
+            goRef = useRef(null),
+            dref = useRef(null),
+            fxr = useRef(null);
+          if (!fxr.current) {
+            const fx = {
+              shake: 0,
+              sens: 5,
+              tilt: false,
+              rx: 0,
+              ry: 0,
+              listening: false,
+              last: null,
+              sm: 0,
+              hits: [],
+              cool: 0,
+              b0: null,
+              g0: null,
+            };
+            fx.doShake = () => {
+              if (!RM) fx.shake = 1;
+            };
+            fx.onMotion = (e) => {
+              const a = e.accelerationIncludingGravity;
+              if (!a || a.x == null) return;
+              const n = performance.now();
+              if (fx.last) {
+                const d = Math.hypot(
+                  a.x - fx.last.x,
+                  a.y - fx.last.y,
+                  a.z - fx.last.z,
+                );
+                fx.sm = fx.sm * 0.55 + d * 0.45;
+                if (fx.sm > 26 - fx.sens * 2 && n > fx.cool) {
+                  fx.hits.push(n);
+                  fx.hits = fx.hits.filter((t) => n - t < 600);
+                  if (fx.hits.length >= 4) {
+                    fx.doShake();
+                    fx.cool = n + 1800;
+                    fx.hits = [];
+                  }
+                }
+              }
+              fx.last = { x: a.x, y: a.y, z: a.z };
+            };
+            fx.onTilt = (e) => {
+              if (e.gamma == null || e.beta == null) return;
+              if (fx.b0 == null) {
+                fx.b0 = e.beta;
+                fx.g0 = e.gamma;
+              }
+              fx.tilt = true;
+              fx.rx = cl((e.gamma - fx.g0) / 18, -1, 1);
+              fx.ry = cl((e.beta - fx.b0) / 18, -1, 1);
+            };
+            fxr.current = fx;
+          }
+          const fx = fxr.current,
+            [entered, setEntered] = useState(false),
+            [dlg, setDlg] = useState(null),
+            [gl, setGl] = useState(true),
+            music = useMusic(),
+            mot = useMotion(fx);
+          const go = useCallback((i, k) => {
+              if (goRef.current) goRef.current(i, k);
+              else {
+                const e = document.querySelectorAll("main section")[i];
+                e && e.scrollIntoView({ behavior: "smooth" });
+              }
+            }, []),
+            open = useCallback((k) => setDlg(k), []);
+          useEffect(() => {
+            const e = startScene(cv.current, root.current, fx, goRef);
+            if (!e) setGl(false);
+            return () => e && e.dispose();
+          }, []);
+          useEffect(() => {
+            if (dlg != null && dref.current && !dref.current.open)
+              dref.current.showModal();
+          }, [dlg]);
+          const enter = () => {
+            setEntered(true);
+            mot.request();
+            if (ss("mus") !== "0") music.start();
+            gsap.fromTo(
+              ".hero .rv",
+              { y: 40, autoAlpha: 0 },
+              { y: 0, autoAlpha: 1, stagger: 0.14, delay: 0.4 },
+            );
+          };
+          const p = dlg != null ? PROJECTS[dlg] : null;
+          return html`<div ref=${root} class=${gl ? "" : "nogl"}>
+            <canvas ref=${cv} id="gl" aria-hidden="true"></canvas>
+            ${!entered &&
+            html`<div id="enter">
+              <small>Ayaan Shaikh · Portfolio</small
+              ><button id="go" onClick=${enter}>
+                Enter<span>the city</span>
+              </button>
+              <p style=${{ maxWidth: 300, fontSize: 13 }}>
+                Scroll to take the tour. On phones, tilt or shake.
+              </p>
+            </div>`}
+            <${Nav} go=${go} /><${Progress} go=${go} />
+            <div id="ctl">
+              <div id="shk" class="cb fx">
+                <button
+                  aria-label="Trigger shake"
+                  onClick=${() => {
+                    mot.request();
+                    fx.doShake();
+                  }}
+                >
+                  ≋</button
+                ><input
+                  type="range"
+                  min="1"
+                  max="10"
+                  value=${mot.sens}
+                  onChange=${(e) => mot.setSens(+e.target.value)}
+                  aria-label="Shake sensitivity"
+                />
+              </div>
+              <div id="mus" class="cb fx">
+                <button
+                  aria-label="Play or pause music"
+                  aria-pressed=${music.on}
+                  onClick=${() => (music.on ? music.stop() : music.start())}
+                >
+                  ${music.on ? "❚❚" : "▶"}</button
+                ><span>Soft ambient</span
+                ><input
+                  type="range"
+                  min="0"
+                  max="1"
+                  step=".05"
+                  value=${music.vol}
+                  onChange=${(e) => music.setV(+e.target.value)}
+                  aria-label="Volume"
+                />
+              </div>
+            </div>
+            <main>
+              <${Hero} go=${go} /><${Skills} go=${go} /><${Projects}
+                open=${open}
+                go=${go}
+              /><${Education} /><${Contact} />
+            </main>
+            <dialog ref=${dref} onClose=${() => setDlg(null)}>
+              ${p &&
+              html`<small>Project details</small>
+                <h3>${p.t}</h3>
+                <p style=${{ marginTop: 0, color: "#D2B6FF" }}>${p.sub}</p>
+                <ul>
+                  ${p.b.map((x) => html`<li key=${x}>${x}</li>`)}
+                </ul>
+                <div><${Chips} a=${p.tags} /></div>
+                <div class="row">
+                  <${Cap} u=${p.gh} l="GitHub" />${p.live !== null &&
+                  html`<${Cap} u=${p.live} l="Live" />`}
+                  <form method="dialog" style=${{ marginLeft: "auto" }}>
+                    <button class="x" aria-label="Close">×</button>
+                  </form>
+                </div>`}
+            </dialog>
+          </div>`;
+        }
+        ReactDOM.createRoot(document.getElementById("root")).render(
+          html`<${App} />`,
+        );
+      })();
+    </script>
+  </body>
+</html>
