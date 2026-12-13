@@ -96,11 +96,11 @@
       .tl,
       .stack,
       footer {
-        translate: calc(var(--sx, 0px) + var(--tx, 0) * -26px)
-          calc(var(--sy, 0px) + var(--ty, 0) * -12px);
+        translate: calc(var(--sx, 0px) + var(--tx, 0) * -45px)
+          calc(var(--sy, 0px) + var(--ty, 0) * 22px);
       }
       .stack {
-        rotate: 0 1 0 calc(var(--tx, 0) * 7deg);
+        rotate: 0 1 0 calc(var(--tx, 0) * 12deg);
       }
       .fx {
         translate: calc(var(--sx, 0px) + var(--tx, 0) * -12px)
@@ -2330,8 +2330,10 @@
             lp.lerp(tl, k);
             rx = fx.tilt ? fx.rx : rx;
             ry = fx.tilt ? fx.ry : ry;
-            mx = lerp(mx, rx, 0.06);
-            my = lerp(my, ry, 0.06);
+            // mx = lerp(mx, rx, 0.06);
+            // my = lerp(my, ry, 0.06);
+            mx = lerp(mx, rx, 0.15);
+            my = lerp(my, ry, 0.15);
             if (fx.shake > 0.003) {
               fx.shake *= Math.exp(-dt * 3);
               const s = fx.shake,
@@ -2539,8 +2541,8 @@
                 fx.g0 = e.gamma;
               }
               fx.tilt = true;
-              fx.rx = cl((e.gamma - fx.g0) / 18, -1, 1);
-              fx.ry = cl((e.beta - fx.b0) / 18, -1, 1);
+              fx.rx = cl((e.gamma - fx.g0) / 10, -1, 1);
+              fx.ry = cl((e.beta - fx.b0) / 10, -1, 1);
             };
             fxr.current = fx;
           }
